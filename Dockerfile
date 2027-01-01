@@ -1,4 +1,5 @@
-FROM node:12 as build-stage
+# The frontend build output is architecture independent, so always build it natively
+FROM --platform=$BUILDPLATFORM node:12 as build-stage
 
 WORKDIR /frontend
 
